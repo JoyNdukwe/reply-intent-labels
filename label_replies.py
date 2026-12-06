@@ -15,9 +15,9 @@ import csv, json, os, re, sys, time, urllib.request, urllib.error
 
 LABELS = ["ready_to_buy", "evaluating", "wrong_contact", "not_now", "not_interested"]
 BATCH = 20
-DEFAULT_MODELS = ["meta-llama/llama-3.3-70b-instruct:free",
-                  "deepseek/deepseek-chat-v3.1:free",
-                  "qwen/qwen3-235b-a22b:free"]
+DEFAULT_MODELS = ["nvidia/nemotron-3-ultra-550b-a55b:free",
+                  "google/gemma-4-31b-it:free",
+                  "google/gemma-4-26b-a4b-it:free"]
 
 def load_key():
     for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), encoding="utf-8-sig"):
