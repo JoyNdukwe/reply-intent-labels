@@ -19,4 +19,18 @@ Every one of the 840 replies to last quarter's outbound sales emails, labeled by
 1. Read all 840 replies and wrote the labeling guide (`LABELS.md`).
 2. Stored the OpenRouter key in a local `.env` file, which `.gitignore` keeps off GitHub.
 3. Tested the script on the first 20 replies and spot checked the labels.
-4. Labeled all 840 with free OpenRouter models (`:free` only), 20 replies per request, then reran only the replies that failed.
+4. Labeled all 840 with a free OpenRouter model (`nvidia/nemotron-3-ultra-550b-a55b:free`), 20 replies per request. None failed, so no rerun was needed.
+5. Checked every row: all 840 reply IDs present once, reply text unchanged, only the five allowed labels, every reply that asks to unsubscribe or be removed flagged `do_not_contact`. One reply (RPL-0042, "no need to follow up") had been flagged `do_not_contact` without a removal request; it was set to false to match the guide and the 28 identical replies.
+
+## Results
+
+| Label | Replies |
+|---|---|
+| `not_now` | 271 |
+| `evaluating` | 198 |
+| `not_interested` | 193 |
+| `wrong_contact` | 112 |
+| `ready_to_buy` | 66 |
+| **Total** | **840** |
+
+89 replies are `do_not_contact = true`.
